@@ -1,0 +1,9 @@
+{
+  "name": "design-probes",
+  "version": "1.0.0",
+  "description": "Check a design change before building it: chat sketches, compiled TypeScript spikes, and decision cards.",
+  "author": {
+    "name": "Nick Tubolev"
+  },
+  "license": "MIT"
+}

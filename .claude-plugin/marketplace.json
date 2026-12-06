@@ -1,0 +1,26 @@
+{
+  "name": "nicktubolev",
+  "owner": {
+    "name": "Nick Tubolev"
+  },
+  "metadata": {
+    "description": "Claude Code skills and hooks for PR review, design probes and session checkpoints."
+  },
+  "plugins": [
+    {
+      "name": "pr-workflow",
+      "source": "./plugins/pr-workflow",
+      "description": "Review a PR with a fresh-context agent, deliver it through simplify and review passes, and show stacked PRs as a tree."
+    },
+    {
+      "name": "design-probes",
+      "source": "./plugins/design-probes",
+      "description": "Check a design change before building it: chat sketches, compiled TypeScript spikes, and decision cards."
+    },
+    {
+      "name": "session-checkpoint",
+      "source": "./plugins/session-checkpoint",
+      "description": "Save what a summary would lose before /compact, and point the next context at it."
+    }
+  ]
+}

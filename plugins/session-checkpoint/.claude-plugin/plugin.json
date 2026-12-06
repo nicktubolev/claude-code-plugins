@@ -1,0 +1,9 @@
+{
+  "name": "session-checkpoint",
+  "version": "1.0.0",
+  "description": "Save what a summary would lose before /compact, and point the next context at it.",
+  "author": {
+    "name": "Nick Tubolev"
+  },
+  "license": "MIT"
+}
