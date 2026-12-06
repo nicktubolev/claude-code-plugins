@@ -21,6 +21,21 @@ Install each plugin on its own. They work independently, except that `deliver-pr
 | `deliver-pr` | Finishes a PR after it's opened. It checks that no other PR has made it unnecessary, asks for one go-ahead, then runs `simplify` and up to four review-and-fix passes without stopping, and writes the outcome into the PR body. |
 | `pr-stack` | Prints open PRs as a dependency tree (a PR nests under the PR whose head branch is its base) and gives the merge order. The tree comes from `pr-stack.js`, a small script over `gh pr list`. |
 
+### task-flow: from a ticket to a PR, one gate at a time
+
+Five stages, each also runnable on its own. The agent stops for approval between stages and never commits; you commit between implement and ship.
+
+| Skill | What it does |
+|---|---|
+| `task-flow` | Runs the stages below in order, moves the ticket's status as each milestone is reached, and resumes mid-flow from the branch and ticket state. |
+| `task-prepare` | Creates the feature branch from the base branch in every repo of the workspace. |
+| `task-fetch` | Fetches the ticket and agrees on a short summary: problem, acceptance criteria, open questions. |
+| `task-plan` | Plans in read-only plan mode, names the repos that change, and posts an outcomes-only checklist to the ticket after approval. |
+| `task-implement` | Implements the approved plan one iteration at a time, running the checks and stopping after each iteration. |
+| `task-ship` | Pushes only the repos with commits and opens PRs with an approved title and a short summary. |
+
+The flow works with any tracker. On first run, `task-flow` fills in a config file (`.claude/task-flow.md`) from [`config-template.md`](plugins/task-flow/skills/task-flow/config-template.md): how to fetch, comment on and move a ticket (Jira, Linear and GitHub Issues examples are included), plus the repos, branch and title formats, PR defaults and the status for each milestone.
+
 ### design-probes: check a design before building it
 
 | Skill | What it does |
@@ -40,7 +55,7 @@ Needs `jq` and the `claude` CLI on `PATH`.
 ## Layout
 
 ```
-.claude-plugin/marketplace.json     lists the three plugins
+.claude-plugin/marketplace.json     lists the plugins
 plugins/<plugin>/.claude-plugin/    plugin manifest
 plugins/<plugin>/skills/<skill>/    SKILL.md, plus any script the skill runs
 plugins/session-checkpoint/hooks/   hooks.json and the two hook scripts

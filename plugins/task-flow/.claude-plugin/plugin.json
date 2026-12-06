@@ -1,0 +1,7 @@
+{
+  "name": "task-flow",
+  "version": "1.0.0",
+  "description": "Run a ticket from any task tracker through prepare, fetch, plan, implement and ship, with an approval gate between stages.",
+  "author": { "name": "Nick Tubolev" },
+  "license": "MIT"
+}
